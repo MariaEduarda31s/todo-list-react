@@ -1,0 +1,322 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 24px;
+}
+
+.app {
+  max-width: 680px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 64px rgba(102, 126, 234, 0.28);
+}
+
+h1, h2 {
+  color: #1e1b4b;
+  letter-spacing: -0.4px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #a5b4fc;
+  margin-bottom: 28px;
+}
+
+/* Stats */
+.stats-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  flex: 1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  margin-top: 3px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.stat.total       { background: #eef2ff; }
+.stat.total .stat-num     { color: #4f46e5; }
+.stat.total .stat-label   { color: #a5b4fc; }
+
+.stat.done                { background: #f0fdf4; }
+.stat.done .stat-num      { color: #16a34a; }
+.stat.done .stat-label    { color: #86efac; }
+
+.stat.pending             { background: #fff7ed; }
+.stat.pending .stat-num   { color: #ea580c; }
+.stat.pending .stat-label { color: #fdba74; }
+
+/* Section label */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #a5b4fc;
+  margin-bottom: 12px;
+}
+
+/* Todo list */
+.todo-list {
+  margin-bottom: 28px;
+}
+
+.todo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1.5px solid #e0e7ff;
+  border-left: 4px solid #6366f1;
+  border-radius: 12px;
+  transition: all 0.18s ease;
+}
+
+.todo:nth-child(2) { border-left-color: #8b5cf6; }
+.todo:nth-child(3) { border-left-color: #22c55e; background: #f0fdf4; opacity: 0.72; }
+.todo:nth-child(4) { border-left-color: #f59e0b; }
+
+.todo.done-item {
+  border-left-color: #22c55e !important;
+  background: #f0fdf4;
+  opacity: 0.75;
+}
+
+.todo:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+.todo-meta {
+  flex: 1;
+}
+
+.todo-text {
+  font-size: 14px;
+  color: #312e81;
+  font-weight: 600;
+}
+
+.todo-text.striked {
+  text-decoration: line-through;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.todo-tag {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-top: 3px;
+  display: inline-block;
+}
+.todo-tag.indigo { background: #eef2ff; color: #4338ca; }
+.todo-tag.purple { background: #f5f3ff; color: #7c3aed; }
+.todo-tag.green  { background: #f0fdf4; color: #15803d; }
+.todo-tag.orange { background: #fff7ed; color: #b45309; }
+
+/* Container dos botões da tarefa */
+.todo div:last-child {
+  display: flex;
+  gap: 8px;
+}
+
+/* --------------------------------------
+   ESTILIZAÇÃO DOS BOTÕES COM AS CORES DO ARQUIVO
+----------------------------------------- */
+
+/* Base comum para os botões das tarefas e filtros */
+.todo button, 
+.filter button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  transition: all .15s ease;
+}
+
+.todo button:active, 
+.filter button:active,
+.todo-form button:active { 
+  transform: scale(0.96); 
+}
+
+/* Botão Completar (.complete) - Cor exata do arquivo */
+.todo button.complete {
+  background: #5cb85c;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(92, 184, 92, 0.3);
+}
+.todo button.complete:hover {
+  background: #4cae4c;
+  box-shadow: 0 6px 16px rgba(92, 184, 92, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Botão Remover (.remove) - Cor exata do arquivo */
+.todo button.remove {
+  background: #d9534f;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(217, 83, 79, 0.3);
+}
+.todo button.remove:hover {
+  background: #d43f3a;
+  box-shadow: 0 6px 16px rgba(217, 83, 79, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------
+   SEÇÃO DE FILTROS & FORMULÁRIO
+----------------------------------------- */
+.filter, .todo-form {
+  background: #f8faff;
+  border: 1.5px solid #e0e7ff;
+  border-radius: 16px;
+  padding: 18px 18px 14px;
+  margin-bottom: 20px;
+}
+
+.filter h2, .form-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6366f1;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.filter-options > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter p {
+  font-size: 12px;
+  font-weight: 600;
+  color: #312e81;
+}
+
+/* Botões do Filtro de Ordem (Asc/Desc) */
+.filter button {
+  background: #fff;
+  color: #6366f1;
+  border: 1.5px solid #e0e7ff;
+  margin-right: 6px;
+}
+.filter button:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+/* Inputs e Selects */
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+input, select {
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1.5px solid #e0e7ff;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e1b4b;
+  font-family: inherit;
+  transition: 0.18s;
+  outline: none;
+  width: 100%;
+}
+
+input { flex: 1; }
+
+select {
+  color: #6366f1;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input:focus, select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* Botão Criar Tarefa - Cor exata do arquivo (#1a1a1a) */
+.todo-form button[type="submit"] {
+  width: 100%;
+  background: #1a1a1a;
+  color: #fff;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  box-shadow: 0 5px 18px rgba(26, 26, 26, 0.25);
+  transition: all .18s ease;
+}
+
+.todo-form button[type="submit"]:hover {
+  background: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(26, 26, 26, 0.4);
+}
+
